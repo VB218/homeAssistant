@@ -1,0 +1,117 @@
+- alias: Update LED Brightness
+  trigger:
+  - platform: state
+    entity_id: input_number.led_brightness
+  action:
+  - service: light.turn_on
+    target:
+      entity_id: light.bror_led_led
+    data_template:
+      brightness: '{{ states(''input_number.led_brightness'') | int}}'
+  id: 88138504707d48a8ae9f0e461b1c2b4c
+- id: '1760573919158'
+  alias: Alarm
+  description: ''
+  triggers:
+  - trigger: time
+    at: 05:30:00
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data:
+      brightness_pct: 66
+    target:
+      entity_id: light.bror_led_led
+  - type: turn_on
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: d1623be4346ba42862489ae6178fdc65
+    domain: light
+    brightness_pct: 88
+  - action: light.turn_on
+    metadata: {}
+    data:
+      brightness_pct: 68
+    target:
+      entity_id: light.bookshelf_led2
+  mode: single
+- id: '1764289049137'
+  alias: Spotify on
+  description: Actions to perform when spotify turns on
+  triggers:
+  - trigger: state
+    entity_id:
+    - media_player.spotify_baldy
+    id: Spotify On
+    from: idle
+    to: playing
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: 9c917fa2cc20f8119663d8b426a9abbf
+    domain: switch
+  - type: turn_off
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: 2472bfcc47333e647aee899a05959518
+    domain: switch
+  - type: turn_on
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: 606b21ce11349c71a8a766c399b16f95
+    domain: switch
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 30
+      milliseconds: 0
+  - type: turn_on
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: 2472bfcc47333e647aee899a05959518
+    domain: switch
+  - type: turn_on
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: 9c917fa2cc20f8119663d8b426a9abbf
+    domain: switch
+  - type: turn_off
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: 606b21ce11349c71a8a766c399b16f95
+    domain: switch
+  mode: single
+- id: '1764289542321'
+  alias: Spotify off
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - media_player.spotify_baldy
+    from: playing
+    to: idle
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+  - trigger: state
+    entity_id:
+    - media_player.spotify_baldy
+    from: paused
+    to: idle
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+  - trigger: state
+    entity_id:
+    - media_player.spotify_baldy
+    from: 'on'
+    to: idle
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: c6b4d182af43cd221a1728b0ca3fb891
+    entity_id: 9c917fa2cc20f8119663d8b426a9abbf
+    domain: switch
+  mode: single
