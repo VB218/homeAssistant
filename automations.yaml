@@ -14,7 +14,7 @@
   description: ''
   triggers:
   - trigger: time
-    at: 05:30:00
+    at: 04:45:00
   conditions: []
   actions:
   - action: light.turn_on
